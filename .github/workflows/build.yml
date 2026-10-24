@@ -35,6 +35,24 @@ on:
         description: 'Hallie feature module branch/tag/SHA'
         default: 'fa2bf40cd5f375ad9856fd4d1266ae9d1d0c2055'
 
+permissions:
+  contents: read
+
+# Single source of truth for pins and Miryoku options, shared by both jobs.
+# The fallbacks after `||` must match the workflow_dispatch defaults above
+# (push/pull_request runs have no inputs).
+env:
+  MIRYOKU_ZMK_REPO: ${{ inputs.miryoku_zmk_repo || 'manna-harbour/miryoku_zmk' }}
+  MIRYOKU_ZMK_REF: ${{ inputs.miryoku_zmk_ref || '559aa4beae75cb3206ab411b7da2adb9665c6896' }}
+  ZMK_REF: ${{ inputs.zmk_ref || 'v0.3.0' }}
+  KEYBOARDS_REPO: ${{ inputs.keyboards_repo || 'SplittedSpace/zmk-keyboards-splittedspace' }}
+  KEYBOARDS_REF: ${{ inputs.keyboards_ref || 'cdaf5f78081bcebae8738aaf02a0e7647fb592e3' }}
+  FEATURE_REPO: ${{ inputs.feature_repo || 'SplittedSpace/zmk-feature-splittedspace' }}
+  FEATURE_REF: ${{ inputs.feature_ref || 'fa2bf40cd5f375ad9856fd4d1266ae9d1d0c2055' }}
+  # Miryoku options (space-separated). Edit here to change alphas/nav/clipboard.
+  MIRYOKU_OPTIONS: MIRYOKU_NAV_INVERTEDT MIRYOKU_CLIPBOARD_MAC
+  KEYMAP_DRAWER_VERSION: '0.23.0'
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -46,17 +64,9 @@ jobs:
       fail-fast: false
       matrix:
         board: [hallie_left, hallie_right]
-    env:
-      MIRYOKU_ZMK_REPO: ${{ inputs.miryoku_zmk_repo || 'manna-harbour/miryoku_zmk' }}
-      MIRYOKU_ZMK_REF: ${{ inputs.miryoku_zmk_ref || '559aa4beae75cb3206ab411b7da2adb9665c6896' }}
-      ZMK_REF: ${{ inputs.zmk_ref || 'v0.3.0' }}
-      KEYBOARDS_REPO: ${{ inputs.keyboards_repo || 'SplittedSpace/zmk-keyboards-splittedspace' }}
-      KEYBOARDS_REF: ${{ inputs.keyboards_ref || 'cdaf5f78081bcebae8738aaf02a0e7647fb592e3' }}
-      FEATURE_REPO: ${{ inputs.feature_repo || 'SplittedSpace/zmk-feature-splittedspace' }}
-      FEATURE_REF: ${{ inputs.feature_ref || 'fa2bf40cd5f375ad9856fd4d1266ae9d1d0c2055' }}
     steps:
       - name: Checkout layout config
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           path: layout
 
@@ -68,32 +78,11 @@ jobs:
           git fetch --depth 1 origin "$MIRYOKU_ZMK_REF"
           git checkout FETCH_HEAD
 
+      # overlay/ mirrors the miryoku_zmk tree: every file replaces or adds the
+      # file at the same path (config/hallie.keymap, miryoku/*, mapping/42/...).
       - name: Overlay layout files onto miryoku_zmk
         run: |
-          echo "::group::Overlay layout files"
-
-          # Hallie keymap
-          cp layout/overlay/config/hallie.keymap miryoku_zmk/config/hallie.keymap
-
-          # Core files with 3-arg MIRYOKU_X for encoder support
-          cp layout/overlay/miryoku/miryoku.dtsi miryoku_zmk/miryoku/miryoku.dtsi
-          cp layout/overlay/miryoku/miryoku_double_tap_guard.dtsi miryoku_zmk/miryoku/miryoku_double_tap_guard.dtsi
-
-          # Custom config (per-layer mapping aliases + extra includes)
-          cp layout/overlay/miryoku/custom_config.h miryoku_zmk/miryoku/custom_config.h
-
-          # Custom behaviors (Globe, Hyper, input switch)
-          cp layout/overlay/miryoku/miryoku_behaviors.dtsi miryoku_zmk/miryoku/miryoku_behaviors.dtsi
-          cp layout/overlay/miryoku/miryoku_behaviors.h miryoku_zmk/miryoku/miryoku_behaviors.h
-
-          # 42-key physical layout mapping
-          mkdir -p miryoku_zmk/miryoku/mapping/42
-          cp layout/overlay/miryoku/mapping/42/hallie.h miryoku_zmk/miryoku/mapping/42/hallie.h
-
-          # Layer list with encoder bindings
-          cp layout/overlay/miryoku/miryoku_babel/miryoku_layer_list.h miryoku_zmk/miryoku/miryoku_babel/miryoku_layer_list.h
-
-          echo "::endgroup::"
+          cp -Rv layout/overlay/. miryoku_zmk/
 
       - name: Assemble config defines
         run: |
@@ -104,10 +93,9 @@ jobs:
 
           # Keyboard identifier (required by miryoku)
           echo '#define MIRYOKU_KEYBOARD_HALLIE' > "$tmpfile"
-
-          # Miryoku options — edit these to change layout preferences
-          echo '#define MIRYOKU_NAV_INVERTEDT' >> "$tmpfile"
-          echo '#define MIRYOKU_CLIPBOARD_MAC' >> "$tmpfile"
+          for opt in $MIRYOKU_OPTIONS; do
+            echo "#define $opt" >> "$tmpfile"
+          done
 
           # Append the rest of custom_config.h
           cat "$configfile" >> "$tmpfile"
@@ -161,7 +149,7 @@ jobs:
           git checkout FETCH_HEAD
 
       - name: Cache Zephyr modules
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             zmk/modules/
@@ -204,34 +192,37 @@ jobs:
         with:
           name: hallie-${{ matrix.board }}
           path: artifacts/
+          if-no-files-found: error
 
   draw-keymap:
     needs: build
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    # Only main publishes the SVG, whether triggered by push or manually.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    env:
-      MIRYOKU_ZMK_REF: 559aa4beae75cb3206ab411b7da2adb9665c6896
-      FEATURE_REF: fa2bf40cd5f375ad9856fd4d1266ae9d1d0c2055
+    # Two quick pushes would otherwise race on `git push` to the assets branch.
+    concurrency:
+      group: draw-keymap
+      cancel-in-progress: false
     steps:
       - name: Checkout main for overlay + layout-override.json
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           path: main
 
       - name: Checkout assets branch
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: assets
           path: assets
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: Install keymap-drawer
-        run: pip install keymap-drawer
+        run: pip install "keymap-drawer==$KEYMAP_DRAWER_VERSION"
 
       # Replicate the build job's overlay assembly so keymap-drawer sees the
       # same keymap the firmware would. We can't feed it Zephyr's preprocessed
@@ -240,7 +231,7 @@ jobs:
         run: |
           git init miryoku_zmk
           cd miryoku_zmk
-          git remote add origin https://github.com/manna-harbour/miryoku_zmk.git
+          git remote add origin "https://github.com/$MIRYOKU_ZMK_REPO.git"
           git fetch --depth 1 origin "$MIRYOKU_ZMK_REF"
           git checkout FETCH_HEAD
 
@@ -248,21 +239,13 @@ jobs:
         run: |
           git init zmk-feature
           cd zmk-feature
-          git remote add origin https://github.com/SplittedSpace/zmk-feature-splittedspace.git
+          git remote add origin "https://github.com/$FEATURE_REPO.git"
           git fetch --depth 1 origin "$FEATURE_REF"
           git checkout FETCH_HEAD
 
       - name: Overlay layout files onto miryoku_zmk
         run: |
-          cp main/overlay/config/hallie.keymap          miryoku_zmk/config/hallie.keymap
-          cp main/overlay/miryoku/miryoku.dtsi          miryoku_zmk/miryoku/miryoku.dtsi
-          cp main/overlay/miryoku/miryoku_double_tap_guard.dtsi miryoku_zmk/miryoku/miryoku_double_tap_guard.dtsi
-          cp main/overlay/miryoku/custom_config.h       miryoku_zmk/miryoku/custom_config.h
-          cp main/overlay/miryoku/miryoku_behaviors.dtsi miryoku_zmk/miryoku/miryoku_behaviors.dtsi
-          cp main/overlay/miryoku/miryoku_behaviors.h   miryoku_zmk/miryoku/miryoku_behaviors.h
-          mkdir -p miryoku_zmk/miryoku/mapping/42
-          cp main/overlay/miryoku/mapping/42/hallie.h   miryoku_zmk/miryoku/mapping/42/hallie.h
-          cp main/overlay/miryoku/miryoku_babel/miryoku_layer_list.h miryoku_zmk/miryoku/miryoku_babel/miryoku_layer_list.h
+          cp -Rv main/overlay/. miryoku_zmk/
 
       - name: Write keymap-drawer config
         run: |
@@ -271,20 +254,22 @@ jobs:
           # (pcpp IgnoreAndPassThrough), which keeps ZMK keycodes like LGUI /
           # C_VOL_UP / SCRL_LEFT as symbolic names that zmk_keycode_map can
           # display. Resolving them would expand to raw hex, bypassing the map.
-          cat > kd_config.yaml <<'EOF'
-          parse_config:
-            preprocess: true
-            zmk_preamble: |
-              #define KEYMAP_DRAWER
-              #define MIRYOKU_KEYBOARD_HALLIE
-              #define MIRYOKU_NAV_INVERTEDT
-              #define MIRYOKU_CLIPBOARD_MAC
-            zmk_additional_includes:
-              - miryoku_zmk/miryoku
-              - miryoku_zmk
-              - zmk-feature/dts
-              - zmk-feature/include
-          EOF
+          {
+            echo 'parse_config:'
+            echo '  preprocess: true'
+            echo '  zmk_preamble: |'
+            echo '    #define KEYMAP_DRAWER'
+            echo '    #define MIRYOKU_KEYBOARD_HALLIE'
+            for opt in $MIRYOKU_OPTIONS; do
+              echo "    #define $opt"
+            done
+            echo '  zmk_additional_includes:'
+            echo '    - miryoku_zmk/miryoku'
+            echo '    - miryoku_zmk'
+            echo '    - zmk-feature/dts'
+            echo '    - zmk-feature/include'
+          } > kd_config.yaml
+          cat kd_config.yaml
 
       - name: Parse and draw
         run: |

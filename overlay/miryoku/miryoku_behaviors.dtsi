@@ -11,7 +11,9 @@
     //   - 280ms term: wide enough that the idle/release checks do the work
     //   - quick-tap 175ms: repeating the same key forces a tap (no stray mod)
     //   - require-prior-idle 150ms: during rolling typing, always tap
-    //   - hold-trigger-on-release: decide on partner release, not press
+    //   - hold-trigger-on-release: currently a no-op. In ZMK it only changes
+    //     how hold-trigger-key-positions is checked, and that is not set.
+    //     Kept so bilateral HRMs can be added later without retuning.
     u_mt: u_mt {
       compatible = "zmk,behavior-hold-tap";
       #binding-cells = <2>;

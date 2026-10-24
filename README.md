@@ -43,7 +43,10 @@ hallie-miryoku/
         hallie.h                 # 42-key physical layout: outer columns per layer
   assets/
     keymap-drawer/
-      layout-override.json       # Physical key geometry for keymap-drawer
+      layout-override.json       # Physical key geometry for keymap-drawer (used by CI)
+      keymap.yaml                # Reference export with custom styling (not used by CI)
+      raw-configuration.yaml     # Reference keymap-drawer config dump (not used by CI)
+    mac-layouts/                 # Screenshots of the macOS ABC / Russian-PC layouts
 ```
 
 ## Build
@@ -54,13 +57,13 @@ What the workflow (`.github/workflows/build.yml`) does:
 
 1. Clones `manna-harbour/miryoku_zmk` at pinned commit `559aa4be…`
 2. Overlays this repo's `overlay/` files onto the Miryoku checkout (replaces specific files, adds new ones like `mapping/42/hallie.h`)
-3. Prepends config defines to `custom_config.h` (`MIRYOKU_KEYBOARD_HALLIE`, `MIRYOKU_NAV_INVERTEDT`, `MIRYOKU_CLIPBOARD_MAC`)
+3. Prepends config defines to `custom_config.h`: `MIRYOKU_KEYBOARD_HALLIE` plus everything in the workflow's `MIRYOKU_OPTIONS` env (`MIRYOKU_NAV_INVERTEDT`, `MIRYOKU_CLIPBOARD_MAC`)
 4. Generates per-board `.conf` overrides (Studio off, pointing on, 1 h idle sleep, Apple VID/PID on left half only, full HID consumer usage map)
 5. Clones `zmkfirmware/zmk@v0.3.0` and the two SplittedSpace vendor modules at pinned SHAs
 6. Runs `west init`, `west update`, `west build` for each half (matrix over `hallie_left`, `hallie_right`)
 7. Uploads the UF2s as run artifacts
 
-On pushes to `main`, a second job parses the preprocessed keymap DTS with [keymap-drawer](https://github.com/caksoylar/keymap-drawer) and commits the resulting SVG to the orphan `assets` branch — that's what renders at the top of this README.
+On pushes to `main` (and manual runs on `main`), a second job rebuilds the same overlaid `hallie.keymap`, parses it with [keymap-drawer](https://github.com/caksoylar/keymap-drawer) (pinned version, its own preprocessor, same `MIRYOKU_OPTIONS`) and commits the resulting SVG to the orphan `assets` branch — that's what renders at the top of this README.
 
 All pins are overridable per-run via the workflow's `workflow_dispatch` inputs — handy when testing against newer ZMK / Miryoku before committing to a pin bump.
 
@@ -102,7 +105,13 @@ These are the "stretch" columns the index finger reaches for. Miryoku's upstream
 | MOUSE | PrintScreen | ScrollLock | Context Menu | PageUp | PageDn |
 | MEDIA | `&ind BAT_ST` (battery LED ramp) | `&ind IND_ON` (indicator toggle) | System Power | — | — |
 
-Everything else on these layers follows upstream Miryoku with `MIRYOKU_NAV_INVERTEDT` selected.
+Other deliberate differences from upstream Miryoku (`MIRYOKU_NAV_INVERTEDT`), carried over from the old fork:
+
+- **NAV**: `PgUp`/`PgDn` moved to the inner column (K05/K15); `Insert` and Caps Word moved to the outer column (K09/K19).
+- **MOUSE**: scroll keys are swapped compared to upstream — wheel up/down and left/right trade places (row 0: `WH_R MS_U WH_L WH_D`, row 1: `MS_L MS_D MS_R WH_U`).
+- **Mouse speed**: uses upstream Miryoku's values (move 1250, scroll 100). The old fork used ZMK's defaults (600 / 10), so mouse keys are faster than they were there. To go back, `#undef`/`#define` `ZMK_POINTING_DEFAULT_MOVE_VAL` / `ZMK_POINTING_DEFAULT_SCRL_VAL` after Miryoku's `miryoku_mousekeys.h` is included.
+
+Everything else on these layers follows upstream.
 
 ### Encoder bindings
 
@@ -118,7 +127,7 @@ Everything else on these layers follows upstream Miryoku with `MIRYOKU_NAV_INVER
 
 Defined in `overlay/miryoku/miryoku_behaviors.dtsi`.
 
-- **`u_mt`, `u_lt`, `mt_input_switch`** — mod-tap, layer-tap, and input-switch-tap, all tuned urob-style: `flavor = balanced`, `tapping-term-ms = 280`, `quick-tap-ms = 175`, `require-prior-idle-ms = 150`, `hold-trigger-on-release`. Near-zero home-row-mod misfires during rolling typing while keeping deliberate holds instant. Bilateral (`hold-trigger-key-positions`) is deliberately omitted — it would require per-hand HRM behaviors and overriding the BASE/EXTRA/TAP alphas.
+- **`u_mt`, `u_lt`, `mt_input_switch`** — mod-tap, layer-tap, and input-switch-tap, all tuned urob-style: `flavor = balanced`, `tapping-term-ms = 280`, `quick-tap-ms = 175`, `require-prior-idle-ms = 150`. Near-zero home-row-mod misfires during rolling typing while keeping deliberate holds instant. Bilateral (`hold-trigger-key-positions`) is deliberately omitted — it would require per-hand HRM behaviors and overriding the BASE/EXTRA/TAP alphas. `hold-trigger-on-release` is also set, but ZMK only uses it together with `hold-trigger-key-positions`, so for now it has no effect.
 - **`td_bslh_globe_base`** — tap-dance on left-top outer: tap `\` (with Globe as hold), double-tap jumps to BASE.
 - **`input_switch`** — macro for Ctrl+Space; cycles macOS input sources.
 - **`&ind`** — battery / indicator behavior from `zmk-feature-splittedspace`. Argument `BAT_ST` triggers the LED battery ramp animation; `IND_ON` toggles indicators globally. Bound on the MEDIA layer.
@@ -127,14 +136,13 @@ Defined in `overlay/miryoku/miryoku_behaviors.dtsi`.
 
 ### Miryoku options — alphas, nav, clipboard
 
-Edit the "Assemble config defines" step in `build.yml`:
+Edit `MIRYOKU_OPTIONS` in the top-level `env:` of `build.yml`. Both the firmware build and the keymap drawing read it:
 
 ```yaml
-echo '#define MIRYOKU_NAV_INVERTEDT' >> "$tmpfile"
-echo '#define MIRYOKU_CLIPBOARD_MAC' >> "$tmpfile"
+MIRYOKU_OPTIONS: MIRYOKU_NAV_INVERTEDT MIRYOKU_CLIPBOARD_MAC
 ```
 
-To switch alphas: `echo '#define MIRYOKU_ALPHAS_QWERTY' >> "$tmpfile"` (defaults to Colemak-DH; EXTRA defaults to QWERTY). See the [Miryoku reference](https://github.com/manna-harbour/miryoku/tree/master/docs/reference) for all options.
+To switch alphas, add e.g. `MIRYOKU_ALPHAS_QWERTY` to that list (defaults to Colemak-DH; EXTRA defaults to QWERTY). See the [Miryoku reference](https://github.com/manna-harbour/miryoku/tree/master/docs/reference) for all options.
 
 ### Outer column keys
 
@@ -173,7 +181,11 @@ Generated at build time in the workflow:
 
 ### Dependency pinning
 
-The build image (`zmkfirmware/zmk-build-arm`) is pinned by SHA256 digest in `build.yml`. External repos (ZMK, Miryoku, SplittedSpace modules) are pinned by tag or commit SHA. To re-float: change the `default:` values under `workflow_dispatch.inputs`, or override per-run.
+The build image (`zmkfirmware/zmk-build-arm`) is pinned by SHA256 digest in `build.yml`. External repos (ZMK, Miryoku, SplittedSpace modules) are pinned by tag or commit SHA, and keymap-drawer by version (`KEYMAP_DRAWER_VERSION`). Both jobs read the pins from the workflow's top-level `env:`. To bump a pin, change it in **two places**: the `default:` under `workflow_dispatch.inputs` and the fallback after `||` in `env:`. You can also override per run.
+
+### Hallie V2
+
+The pinned board module also defines `hallie_v2_left` / `hallie_v2_right`. They're identical to V1 apart from a 24-step encoder (V1: 18). CI builds V1 only. For V2 hardware, change the build matrix to the `hallie_v2_*` boards and update the `hallie_left` check in the Kconfig step so the Apple VID/PID still goes to the left half.
 
 ## Further reading
 
