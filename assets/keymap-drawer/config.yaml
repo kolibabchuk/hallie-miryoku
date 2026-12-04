@@ -151,8 +151,8 @@ parse_config:
     '&u_caps_word': 'Caps Word'
     '&bootloader': Boot
     '&u_bootloader': Boot
-    '&soft_off': Off
-    '&u_soft_off': Off
+    '&soft_off': 'Off'
+    '&u_soft_off': 'Off'
     '&ind BAT_ST': 'Bat %'
     '&ind IND_ON': LEDs
     '&u_out_tog': 'Out Tog'
