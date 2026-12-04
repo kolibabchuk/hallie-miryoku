@@ -57,13 +57,12 @@ What the workflow (`.github/workflows/build.yml`) does:
 
 1. Clones `manna-harbour/miryoku_zmk` at pinned commit `559aa4be…`
 2. Overlays this repo's `overlay/` files onto the Miryoku checkout (replaces specific files, adds new ones like `mapping/42/hallie.h`)
-3. Prepends config defines to `custom_config.h`: `MIRYOKU_KEYBOARD_HALLIE` plus everything in the workflow's `MIRYOKU_OPTIONS` env (`MIRYOKU_NAV_INVERTEDT`, `MIRYOKU_CLIPBOARD_MAC`)
-4. Generates per-board `.conf` overrides (Studio off, pointing on, 1 h idle sleep, Apple VID/PID on left half only, full HID consumer usage map)
-5. Clones `zmkfirmware/zmk@v0.3.0` and the two SplittedSpace vendor modules at pinned SHAs
-6. Runs `west init`, `west update`, `west build` for each half (matrix over `hallie_left`, `hallie_right`)
-7. Uploads the UF2s as run artifacts
+3. Generates per-board `.conf` overrides (Studio off, pointing on, 1 h idle sleep, Apple VID/PID on left half only, full HID consumer usage map)
+4. Clones `zmkfirmware/zmk@v0.3.0` and the two SplittedSpace vendor modules at pinned SHAs
+5. Runs `west init`, `west update`, `west build` for each half (matrix over `hallie_left`, `hallie_right`)
+6. Uploads the UF2s as run artifacts
 
-On pushes to `main` (and manual runs on `main`), a second job rebuilds the same overlaid `hallie.keymap`, parses it with [keymap-drawer](https://github.com/caksoylar/keymap-drawer) (pinned version, its own preprocessor, same `MIRYOKU_OPTIONS`) and commits the resulting SVG to the orphan `assets` branch — that's what renders at the top of this README.
+On pushes to `main` (and manual runs on `main`), a second job rebuilds the same overlaid `hallie.keymap`, parses it with [keymap-drawer](https://github.com/caksoylar/keymap-drawer) (pinned version, cached virtualenv) and commits the resulting SVG to the orphan `assets` branch — that's what renders at the top of this README.
 
 All pins are overridable per-run via the workflow's `workflow_dispatch` inputs — handy when testing against newer ZMK / Miryoku before committing to a pin bump.
 
@@ -136,13 +135,15 @@ Defined in `overlay/miryoku/miryoku_behaviors.dtsi`.
 
 ### Miryoku options — alphas, nav, clipboard
 
-Edit `MIRYOKU_OPTIONS` in the top-level `env:` of `build.yml`. Both the firmware build and the keymap drawing read it:
+Edit the `#define` lines at the top of `overlay/miryoku/custom_config.h`. Both the firmware build and the keymap drawing read it directly:
 
-```yaml
-MIRYOKU_OPTIONS: MIRYOKU_NAV_INVERTEDT MIRYOKU_CLIPBOARD_MAC
+```c
+#define MIRYOKU_KEYBOARD_HALLIE
+#define MIRYOKU_NAV_INVERTEDT
+#define MIRYOKU_CLIPBOARD_MAC
 ```
 
-To switch alphas, add e.g. `MIRYOKU_ALPHAS_QWERTY` to that list (defaults to Colemak-DH; EXTRA defaults to QWERTY). See the [Miryoku reference](https://github.com/manna-harbour/miryoku/tree/master/docs/reference) for all options.
+To switch alphas, add e.g. `#define MIRYOKU_ALPHAS_QWERTY` there (defaults to Colemak-DH; EXTRA defaults to QWERTY). See the [Miryoku reference](https://github.com/manna-harbour/miryoku/tree/master/docs/reference) for all options.
 
 ### Outer column keys
 

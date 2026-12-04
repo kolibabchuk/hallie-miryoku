@@ -1,6 +1,12 @@
 // Copyright 2021 Manna Harbour
 // https://github.com/manna-harbour/miryoku
 
+// Keyboard & Miryoku options (alphas, nav, clipboard).
+// See https://github.com/manna-harbour/miryoku/tree/master/docs/reference
+#define MIRYOKU_KEYBOARD_HALLIE
+#define MIRYOKU_NAV_INVERTEDT
+#define MIRYOKU_CLIPBOARD_MAC
+
 // indicators.h is from zmk-feature-splittedspace module (not in upstream miryoku.dtsi)
 #include <dt-bindings/zmk/indicators.h>
 // &ind behavior node — registers the hallie indicator behavior so the keymap

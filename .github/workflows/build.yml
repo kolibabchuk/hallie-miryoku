@@ -38,7 +38,7 @@ on:
 permissions:
   contents: read
 
-# Single source of truth for pins and Miryoku options, shared by both jobs.
+# Single source of truth for dependency pins, shared by both jobs.
 # The fallbacks after `||` must match the workflow_dispatch defaults above
 # (push/pull_request runs have no inputs).
 env:
@@ -49,8 +49,6 @@ env:
   KEYBOARDS_REF: ${{ inputs.keyboards_ref || 'cdaf5f78081bcebae8738aaf02a0e7647fb592e3' }}
   FEATURE_REPO: ${{ inputs.feature_repo || 'SplittedSpace/zmk-feature-splittedspace' }}
   FEATURE_REF: ${{ inputs.feature_ref || 'fa2bf40cd5f375ad9856fd4d1266ae9d1d0c2055' }}
-  # Miryoku options (space-separated). Edit here to change alphas/nav/clipboard.
-  MIRYOKU_OPTIONS: MIRYOKU_NAV_INVERTEDT MIRYOKU_CLIPBOARD_MAC
   KEYMAP_DRAWER_VERSION: '0.23.0'
 
 jobs:
@@ -83,26 +81,6 @@ jobs:
       - name: Overlay layout files onto miryoku_zmk
         run: |
           cp -Rv layout/overlay/. miryoku_zmk/
-
-      - name: Assemble config defines
-        run: |
-          echo "::group::Config defines"
-
-          configfile="miryoku_zmk/miryoku/custom_config.h"
-          tmpfile=$(mktemp)
-
-          # Keyboard identifier (required by miryoku)
-          echo '#define MIRYOKU_KEYBOARD_HALLIE' > "$tmpfile"
-          for opt in $MIRYOKU_OPTIONS; do
-            echo "#define $opt" >> "$tmpfile"
-          done
-
-          # Append the rest of custom_config.h
-          cat "$configfile" >> "$tmpfile"
-          mv "$tmpfile" "$configfile"
-
-          cat "$configfile"
-          echo "::endgroup::"
 
       - name: Create board Kconfig overrides
         run: |
@@ -221,8 +199,18 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Cache keymap-drawer venv
+        id: cache-kd
+        uses: actions/cache@v6
+        with:
+          path: kd-venv
+          key: keymap-drawer-${{ runner.os }}-py3.12-${{ env.KEYMAP_DRAWER_VERSION }}
+
       - name: Install keymap-drawer
-        run: pip install "keymap-drawer==$KEYMAP_DRAWER_VERSION"
+        if: steps.cache-kd.outputs.cache-hit != 'true'
+        run: |
+          python -m venv kd-venv
+          kd-venv/bin/pip install --no-cache-dir "keymap-drawer==$KEYMAP_DRAWER_VERSION"
 
       # Replicate the build job's overlay assembly so keymap-drawer sees the
       # same keymap the firmware would. We can't feed it Zephyr's preprocessed
@@ -259,10 +247,6 @@ jobs:
             echo '  preprocess: true'
             echo '  zmk_preamble: |'
             echo '    #define KEYMAP_DRAWER'
-            echo '    #define MIRYOKU_KEYBOARD_HALLIE'
-            for opt in $MIRYOKU_OPTIONS; do
-              echo "    #define $opt"
-            done
             echo '  zmk_additional_includes:'
             echo '    - miryoku_zmk/miryoku'
             echo '    - miryoku_zmk'
@@ -273,8 +257,8 @@ jobs:
 
       - name: Parse and draw
         run: |
-          keymap -c kd_config.yaml parse -z miryoku_zmk/config/hallie.keymap > /tmp/parsed.yaml
-          keymap draw \
+          kd-venv/bin/keymap -c kd_config.yaml parse -z miryoku_zmk/config/hallie.keymap > /tmp/parsed.yaml
+          kd-venv/bin/keymap draw \
             -j main/assets/keymap-drawer/layout-override.json \
             -l LAYOUT_hallie \
             /tmp/parsed.yaml \
