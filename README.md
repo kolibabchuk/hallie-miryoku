@@ -43,6 +43,7 @@ hallie-miryoku/
         hallie.h                 # 42-key physical layout: outer columns per layer
   assets/
     keymap-drawer/
+      config.yaml                # Theme, CSS, and ZMK legend mappings for keymap-drawer (used by CI)
       layout-override.json       # Physical key geometry for keymap-drawer (used by CI)
       keymap.yaml                # Reference export with custom styling (not used by CI)
       raw-configuration.yaml     # Reference keymap-drawer config dump (not used by CI)

@@ -235,30 +235,10 @@ jobs:
         run: |
           cp -Rv main/overlay/. miryoku_zmk/
 
-      - name: Write keymap-drawer config
-        run: |
-          # Important: do NOT include zmk/app/include or zmk/app/dts.
-          # keymap-drawer's preprocessor passes through unresolved includes
-          # (pcpp IgnoreAndPassThrough), which keeps ZMK keycodes like LGUI /
-          # C_VOL_UP / SCRL_LEFT as symbolic names that zmk_keycode_map can
-          # display. Resolving them would expand to raw hex, bypassing the map.
-          {
-            echo 'parse_config:'
-            echo '  preprocess: true'
-            echo '  zmk_preamble: |'
-            echo '    #define KEYMAP_DRAWER'
-            echo '  zmk_additional_includes:'
-            echo '    - miryoku_zmk/miryoku'
-            echo '    - miryoku_zmk'
-            echo '    - zmk-feature/dts'
-            echo '    - zmk-feature/include'
-          } > kd_config.yaml
-          cat kd_config.yaml
-
       - name: Parse and draw
         run: |
-          kd-venv/bin/keymap -c kd_config.yaml parse -z miryoku_zmk/config/hallie.keymap > /tmp/parsed.yaml
-          kd-venv/bin/keymap draw \
+          kd-venv/bin/keymap -c main/assets/keymap-drawer/config.yaml parse -z miryoku_zmk/config/hallie.keymap > /tmp/parsed.yaml
+          kd-venv/bin/keymap -c main/assets/keymap-drawer/config.yaml draw \
             -j main/assets/keymap-drawer/layout-override.json \
             -l LAYOUT_hallie \
             /tmp/parsed.yaml \

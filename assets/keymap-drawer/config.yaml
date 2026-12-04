@@ -1,0 +1,301 @@
+draw_config:
+  key_w: 66
+  key_h: 56
+  split_gap: 32.0
+  combo_w: 28
+  combo_h: 26
+  key_rx: 8.0
+  key_ry: 8.0
+  dark_mode: false
+  n_columns: 1
+  separate_combo_diagrams: false
+  combo_diagrams_scale: 2
+  inner_pad_w: 2.5
+  inner_pad_h: 2.5
+  outer_pad_w: 28.0
+  outer_pad_h: 48.0
+  line_spacing: 1.2
+  arc_radius: 6.0
+  append_colon_to_layer_header: false
+  small_pad: 2.5
+  legend_rel_x: 0.0
+  legend_rel_y: 0.0
+  draw_key_sides: true
+  key_side_pars:
+    rel_x: 0.0
+    rel_y: 4.0
+    rel_w: 10.0
+    rel_h: 10.0
+    rx: 6.0
+    ry: 6.0
+  shrink_wide_legends: 6
+  style_layer_activators: true
+  glyph_tap_size: 16
+  glyph_hold_size: 11
+  glyph_shifted_size: 10
+  footer_text: "Hallie · Miryoku"
+  svg_extra_style: |-
+    svg.keymap {
+      font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Apple Symbols", sans-serif;
+      font-weight: 500;
+    }
+    /* Deep navy keycaps — high contrast on both light and dark GitHub themes */
+    rect.key {
+      fill: #182038 !important;
+      stroke: #2c3963 !important;
+      stroke-width: 1.2;
+    }
+    rect.side {
+      fill: #0f1528 !important;
+      filter: none !important;
+    }
+    rect.trans, rect.ghost {
+      fill: #12182b !important;
+      stroke: #1e2744 !important;
+      opacity: 0.65;
+    }
+    /* Held key — magenta accent showing active layer trigger */
+    rect.held {
+      fill: #5b1840 !important;
+      stroke: #c04882 !important;
+    }
+    /* Legends */
+    svg.keymap .tap {
+      font-size: 14px;
+      font-weight: 500;
+      fill: #edf1fa !important;
+    }
+    svg.keymap .hold {
+      font-size: 10px;
+      font-weight: 500;
+      fill: #9aa8cc !important;
+      opacity: 0.9;
+    }
+    svg.keymap .shifted {
+      font-size: 9px;
+      fill: #7c8db8 !important;
+    }
+    /* Layer activator legends — warm amber accent */
+    svg.keymap text.layer-activator {
+      fill: #f59e0b !important;
+      opacity: 1 !important;
+      font-size: 10.5px !important;
+      font-weight: 600 !important;
+    }
+    /* Layer headers & footer */
+    svg.keymap text.label {
+      font-size: 15px;
+      font-weight: 700;
+      fill: #475569 !important;
+      stroke: none !important;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    svg.keymap text.footer {
+      font-size: 11px;
+      fill: #64748b !important;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg.keymap text.label {
+        fill: #cbd5e1 !important;
+      }
+      svg.keymap text.footer {
+        fill: #94a3b8 !important;
+      }
+    }
+
+parse_config:
+  preprocess: true
+  skip_binding_parsing: false
+  sticky_label: sticky
+  toggle_label: toggle
+  tap_toggle_label: tap-toggle
+  trans_legend:
+    t: ▽
+    type: trans
+  mark_alternate_layer_activators: false
+  # Important: do NOT include zmk/app/include or zmk/app/dts.
+  # keymap-drawer's preprocessor passes through unresolved includes
+  # (pcpp IgnoreAndPassThrough), keeping ZMK keycodes like LGUI /
+  # C_VOL_UP / SCRL_LEFT as symbolic names for zmk_keycode_map.
+  zmk_preamble: |
+    #define KEYMAP_DRAWER
+  zmk_additional_includes:
+    - miryoku_zmk/miryoku
+    - miryoku_zmk
+    - zmk-feature/dts
+    - zmk-feature/include
+  modifier_fn_map:
+    left_ctrl: ⌃
+    right_ctrl: ⌃
+    left_shift: ⇧
+    right_shift: ⇧
+    left_alt: ⌥
+    right_alt: ⌥
+    left_gui: ⌘
+    right_gui: ⌘
+    keycode_combiner: '{mods}{key}'
+    mod_combiner: '{mod_1}{mod_2}'
+    special_combinations:
+      left_ctrl+left_alt+left_gui+left_shift: Hyper
+      left_ctrl+left_alt+left_shift: Meh
+  raw_binding_map:
+    '&td_bslh_globe_base':
+      t: '\'
+      h: Globe
+      s: '2×Base'
+    '&mt_input_switch LSHFT 0':
+      t: '⌃Space'
+      h: '⇧'
+    '&input_switch': '⌃Space'
+    '&u_caps_word': 'Caps Word'
+    '&bootloader': Boot
+    '&u_bootloader': Boot
+    '&soft_off': Off
+    '&u_soft_off': Off
+    '&ind BAT_ST': 'Bat %'
+    '&ind IND_ON': LEDs
+    '&u_out_tog': 'Out Tog'
+    '&u_bt_sel_0': 'BT 0'
+    '&u_bt_sel_1': 'BT 1'
+    '&u_bt_sel_2': 'BT 2'
+    '&u_bt_sel_3': 'BT 3'
+    '&ext_power EP_TOG': 'Ext Pwr'
+    '&rgb_ug RGB_TOG': 'RGB Tog'
+    '&rgb_ug RGB_EFF': 'RGB Fx'
+    '&rgb_ug RGB_HUI': 'RGB Hue'
+    '&rgb_ug RGB_SAI': 'RGB Sat'
+    '&rgb_ug RGB_BRI': 'RGB Bri'
+    '&u_to_U_BASE': '→ Base'
+    '&u_to_U_EXTRA': '→ Extra'
+    '&u_to_U_TAP': '→ Tap'
+    '&u_to_U_BUTTON': '→ Btn'
+    '&u_to_U_NAV': '→ Nav'
+    '&u_to_U_MOUSE': '→ Mouse'
+    '&u_to_U_MEDIA': '→ Media'
+    '&u_to_U_NUM': '→ Num'
+    '&u_to_U_SYM': '→ Sym'
+    '&u_to_U_FUN': '→ Fun'
+    '&kp LS(LG(Z))': Redo
+    '&kp LG(V)': Paste
+    '&kp LG(C)': Copy
+    '&kp LG(X)': Cut
+    '&kp LG(Z)': Undo
+    '&mmv MOVE_UP': 'Mouse ↑'
+    '&mmv MOVE_DOWN': 'Mouse ↓'
+    '&mmv MOVE_LEFT': 'Mouse ←'
+    '&mmv MOVE_RIGHT': 'Mouse →'
+    '&msc SCRL_UP': 'Scrl ↑'
+    '&msc SCRL_DOWN': 'Scrl ↓'
+    '&msc SCRL_LEFT': 'Scrl ←'
+    '&msc SCRL_RIGHT': 'Scrl →'
+    '&mkp MB1': LMB
+    '&mkp MB2': RMB
+    '&mkp MB3': MMB
+  zmk_keycode_map:
+    LGUI: ⌘
+    RGUI: ⌘
+    LALT: ⌥
+    RALT: ⌥
+    LCTRL: ⌃
+    RCTRL: ⌃
+    LSHFT: ⇧
+    RSHFT: ⇧
+    GLOBE: Globe
+    ESC: Esc
+    SPACE: Space
+    TAB: Tab
+    RET: Enter
+    BSPC: Bksp
+    DEL: Del
+    INS: Ins
+    HOME: Home
+    END: End
+    PG_UP: PgUp
+    PG_DN: PgDn
+    UP: ↑
+    DOWN: ↓
+    LEFT: ←
+    RIGHT: →
+    PSCRN: PrtSc
+    SCROLLLOCK: ScrLk
+    PAUSE_BREAK: Pause
+    K_CONTEXT_MENU: Menu
+    K_APP: Menu
+    K_POWER: Power
+    C_AC_DESKTOP_SHOW_ALL_APPLICATIONS: 'MC Apps'
+    C_AC_DESKTOP_SHOW_ALL_WINDOWS: 'MC Wins'
+    C_AC_SEARCH: Search
+    C_VOL_UP: 'Vol +'
+    C_VOL_DN: 'Vol -'
+    C_MUTE: Mute
+    C_PP: Play
+    C_STOP: Stop
+    C_PREV: Prev
+    C_NEXT: Next
+    C_BRI_INC: 'Bri +'
+    C_BRI_DEC: 'Bri -'
+    EXCLAMATION: '!'
+    EXCL: '!'
+    AT_SIGN: '@'
+    AT: '@'
+    HASH: '#'
+    POUND: '#'
+    DOLLAR: $
+    DLLR: $
+    PERCENT: '%'
+    PRCNT: '%'
+    CARET: ^
+    AMPERSAND: '&'
+    AMPS: '&'
+    ASTERISK: '*'
+    ASTRK: '*'
+    STAR: '*'
+    LEFT_PARENTHESIS: (
+    LPAR: (
+    RIGHT_PARENTHESIS: )
+    RPAR: )
+    EQUAL: '='
+    PLUS: +
+    MINUS: '-'
+    UNDERSCORE: _
+    UNDER: _
+    SLASH: /
+    FSLH: /
+    QUESTION: '?'
+    QMARK: '?'
+    BACKSLASH: '\'
+    BSLH: '\'
+    PIPE: '|'
+    NON_US_BACKSLASH: '\'
+    PIPE2: '|'
+    NON_US_BSLH: '|'
+    SEMICOLON: ;
+    SEMI: ;
+    COLON: ':'
+    SINGLE_QUOTE: ''''
+    SQT: ''''
+    APOSTROPHE: ''''
+    APOS: ''''
+    DOUBLE_QUOTES: '"'
+    DQT: '"'
+    COMMA: ','
+    LESS_THAN: <
+    LT: <
+    PERIOD: .
+    DOT: .
+    GREATER_THAN: '>'
+    GT: '>'
+    LEFT_BRACKET: '['
+    LBKT: '['
+    LEFT_BRACE: '{'
+    LBRC: '{'
+    RIGHT_BRACKET: ']'
+    RBKT: ']'
+    RIGHT_BRACE: '}'
+    RBRC: '}'
+    GRAVE: '`'
+    TILDE: '~'
+    NON_US_HASH: '#'
+    NUHS: '#'
+    TILDE2: '~'
