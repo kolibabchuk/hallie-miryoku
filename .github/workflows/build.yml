@@ -243,6 +243,7 @@ jobs:
             -l LAYOUT_hallie \
             /tmp/parsed.yaml \
             > assets/keymap.svg
+          python -c "import xml.etree.ElementTree as ET; ET.parse('assets/keymap.svg')"
 
       - name: Commit SVG to assets branch
         working-directory: assets
