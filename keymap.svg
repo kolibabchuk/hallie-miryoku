@@ -171,7 +171,7 @@ svg.keymap text.layer-activator {
   font-size: 10.5px !important;
   font-weight: 600 !important;
 }
-/* Layer headers & footer */
+/* Layer headers and footer */
 svg.keymap text.label {
   font-size: 15px;
   font-weight: 700;
