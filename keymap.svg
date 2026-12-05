@@ -1,4 +1,15 @@
-<svg width="896" height="3142" viewBox="0 0 896 3142" class="keymap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="896" height="3451" viewBox="0 0 896 3451" class="keymap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>/* start glyphs */
+<svg id="mc_apps">
+<svg viewBox="0 0 24 24"> <rect x="2" y="3" rx="1.5" fill="currentColor"/> <rect x="15" y="3" rx="1.5" fill="currentColor"/> <rect x="5" y="13" rx="1.5" fill="currentColor"/> </svg>
+</svg>
+<svg id="mc_wins">
+<svg viewBox="0 0 24 24"> <path fill="currentColor" fill-rule="evenodd" d="M2 6.5A1.5 1.5 0 0 1 3.5 5h6A1.5 1.5 0 0 1 11 6.5v11A1.5 1.5 0 0 1 9.5 19h-6A1.5 1.5 0 0 1 2 17.5v-11zM3.8 9v8.2h5.4V9H3.8z"/> <path fill="currentColor" fill-rule="evenodd" d="M13 6.5A1.5 1.5 0 0 1 14.5 5h6A1.5 1.5 0 0 1 22 6.5v11A1.5 1.5 0 0 1 20.5 19h-6A1.5 1.5 0 0 1 13 17.5v-11zM14.8 9v8.2h5.4V9h-5.4z"/> </svg>
+</svg>
+<svg id="spotlight">
+<svg viewBox="0 0 24 24"> <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/> <line x1="15.3" y1="15.3" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/> </svg>
+</svg>
+</defs>/* end glyphs */
 <style>/* inherit to force styles through use tags */
 svg path {
     fill: inherit;
@@ -153,6 +164,10 @@ svg.keymap .tap {
   font-size: 14px;
   font-weight: 500;
   fill: #edf1fa !important;
+}
+svg.keymap .glyph {
+  fill: #edf1fa !important;
+  color: #edf1fa !important;
 }
 svg.keymap .hold {
   font-size: 10px;
@@ -688,7 +703,255 @@ svg.keymap text.footer {
 </a></g>
 </g>
 </g>
-<g transform="translate(28, 619)" class="layer-Tap">
+<g transform="translate(28, 619)" class="layer-Extra (RU)">
+<text x="0" y="24" class="label" id="Extra-RU">Extra (RU)</text>
+<g transform="translate(0, 48)">
+<g transform="translate(28, 49)" class="key keypos-0">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">\</text>
+<text x="0" y="23" class="key hold">Globe</text>
+<text x="0" y="-23" class="key shifted">2×Base</text>
+</g>
+<g transform="translate(84, 49)" class="key keypos-1">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Й</text>
+</g>
+<g transform="translate(140, 35)" class="key keypos-2">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Ц</text>
+</g>
+<g transform="translate(196, 28)" class="key keypos-3">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">У</text>
+</g>
+<g transform="translate(252, 35)" class="key keypos-4">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">К</text>
+</g>
+<g transform="translate(308, 42)" class="key keypos-5">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Е</text>
+</g>
+<g transform="translate(532, 42)" class="key keypos-6">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Н</text>
+</g>
+<g transform="translate(588, 35)" class="key keypos-7">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Г</text>
+</g>
+<g transform="translate(644, 28)" class="key keypos-8">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Ш</text>
+</g>
+<g transform="translate(700, 35)" class="key keypos-9">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Щ</text>
+</g>
+<g transform="translate(756, 49)" class="key keypos-10">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">З</text>
+</g>
+<g transform="translate(812, 49)" class="key keypos-11">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Х</text>
+<text x="0" y="23" class="key hold">Globe</text>
+</g>
+<g transform="translate(28, 105)" class="key keypos-12">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Ъ</text>
+<text x="0" y="23" class="key hold">⌘⌥⇧⌃</text>
+</g>
+<g transform="translate(84, 105)" class="key keypos-13">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Ф</text>
+<text x="0" y="23" class="key hold">⌘</text>
+</g>
+<g transform="translate(140, 91)" class="key keypos-14">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Ы</text>
+<text x="0" y="23" class="key hold">⌥</text>
+</g>
+<g transform="translate(196, 84)" class="key keypos-15">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">В</text>
+<text x="0" y="23" class="key hold">⌃</text>
+</g>
+<g transform="translate(252, 91)" class="key keypos-16">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">А</text>
+<text x="0" y="23" class="key hold">⇧</text>
+</g>
+<g transform="translate(308, 98)" class="key keypos-17">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">П</text>
+</g>
+<g transform="translate(532, 98)" class="key keypos-18">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Р</text>
+</g>
+<g transform="translate(588, 91)" class="key keypos-19">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">О</text>
+<text x="0" y="23" class="key hold">⇧</text>
+</g>
+<g transform="translate(644, 84)" class="key keypos-20">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Л</text>
+<text x="0" y="23" class="key hold">⌃</text>
+</g>
+<g transform="translate(700, 91)" class="key keypos-21">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Д</text>
+<text x="0" y="23" class="key hold">⌥</text>
+</g>
+<g transform="translate(756, 105)" class="key keypos-22">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Э</text>
+<text x="0" y="23" class="key hold">⌘</text>
+</g>
+<g transform="translate(812, 105)" class="key keypos-23">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Э</text>
+<text x="0" y="23" class="key hold">⌘⌥⇧⌃</text>
+</g>
+<g transform="translate(28, 161)" class="key keypos-24">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">⌃Space</text>
+<text x="0" y="23" class="key hold">⇧</text>
+</g>
+<g transform="translate(84, 161)" class="key keypos-25">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Я</text>
+<a href="#Button">
+<text x="0" y="23" class="key hold layer-activator">Button</text>
+</a></g>
+<g transform="translate(140, 147)" class="key keypos-26">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Ч</text>
+<text x="0" y="23" class="key hold">⌥</text>
+</g>
+<g transform="translate(196, 140)" class="key keypos-27">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">С</text>
+</g>
+<g transform="translate(252, 147)" class="key keypos-28">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">М</text>
+</g>
+<g transform="translate(308, 154)" class="key keypos-29">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">И</text>
+</g>
+<g transform="translate(532, 154)" class="key keypos-30">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Т</text>
+</g>
+<g transform="translate(588, 147)" class="key keypos-31">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Ь</text>
+</g>
+<g transform="translate(644, 140)" class="key keypos-32">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Б</text>
+</g>
+<g transform="translate(700, 147)" class="key keypos-33">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Ю</text>
+<text x="0" y="23" class="key hold">⌥</text>
+</g>
+<g transform="translate(756, 161)" class="key keypos-34">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">.</text>
+<a href="#Button">
+<text x="0" y="23" class="key hold layer-activator">Button</text>
+</a></g>
+<g transform="translate(812, 161)" class="key keypos-35">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">.</text>
+<text x="0" y="23" class="key hold">⇧</text>
+</g>
+<g transform="translate(224, 219)" class="key keypos-36">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Esc</text>
+<a href="#Media">
+<text x="0" y="23" class="key hold layer-activator">Media</text>
+</a></g>
+<g transform="translate(286, 227) rotate(15.0)" class="key keypos-37">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Space</text>
+<a href="#Nav">
+<text x="0" y="23" class="key hold layer-activator">Nav</text>
+</a></g>
+<g transform="translate(351, 224) rotate(15.0)" class="key keypos-38">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Tab</text>
+<a href="#Mouse">
+<text x="0" y="23" class="key hold layer-activator">Mouse</text>
+</a></g>
+<g transform="translate(489, 224) rotate(-15.0)" class="key keypos-39">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Enter</text>
+<a href="#Sym">
+<text x="0" y="23" class="key hold layer-activator">Sym</text>
+</a></g>
+<g transform="translate(554, 227) rotate(-15.0)" class="key keypos-40">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Bksp</text>
+<a href="#Num">
+<text x="0" y="23" class="key hold layer-activator">Num</text>
+</a></g>
+<g transform="translate(616, 219)" class="key keypos-41">
+<rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
+<rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
+<text x="0" y="-4" class="key tap">Del</text>
+<a href="#Fun">
+<text x="0" y="23" class="key hold layer-activator">Fun</text>
+</a></g>
+</g>
+</g>
+<g transform="translate(28, 928)" class="layer-Tap">
 <text x="0" y="24" class="label" id="Tap">Tap</text>
 <g transform="translate(0, 48)">
 <g transform="translate(28, 49)" class="key keypos-0">
@@ -910,7 +1173,7 @@ svg.keymap text.footer {
 </g>
 </g>
 </g>
-<g transform="translate(28, 928)" class="layer-Button">
+<g transform="translate(28, 1237)" class="layer-Button">
 <text x="0" y="24" class="label" id="Button">Button</text>
 <g transform="translate(0, 48)">
 <g transform="translate(28, 49)" class="key keypos-0">
@@ -1123,15 +1386,13 @@ svg.keymap text.footer {
 </g>
 </g>
 </g>
-<g transform="translate(28, 1237)" class="layer-Nav">
+<g transform="translate(28, 1547)" class="layer-Nav">
 <text x="0" y="24" class="label" id="Nav">Nav</text>
 <g transform="translate(0, 48)">
 <g transform="translate(28, 49)" class="key keypos-0">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">
-<tspan x="0" dy="-0.6em">MC</tspan><tspan x="0" dy="1.2em">Apps</tspan>
-</text>
+<use href="#mc_apps" xlink:href="#mc_apps" x="-10" y="-14" height="20" width="20.0" class="key tap glyph mc_apps"/>
 </g>
 <g transform="translate(84, 49)" class="key keypos-1">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -1197,9 +1458,7 @@ svg.keymap text.footer {
 <g transform="translate(28, 105)" class="key keypos-12">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">
-<tspan x="0" dy="-0.6em">MC</tspan><tspan x="0" dy="1.2em">Wins</tspan>
-</text>
+<use href="#mc_wins" xlink:href="#mc_wins" x="-10" y="-14" height="20" width="20.0" class="key tap glyph mc_wins"/>
 </g>
 <g transform="translate(84, 105)" class="key keypos-13">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -1261,7 +1520,7 @@ svg.keymap text.footer {
 <g transform="translate(28, 161)" class="key keypos-24">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">Search</text>
+<use href="#spotlight" xlink:href="#spotlight" x="-10" y="-14" height="20" width="20.0" class="key tap glyph spotlight"/>
 </g>
 <g transform="translate(84, 161)" class="key keypos-25">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -1350,15 +1609,13 @@ svg.keymap text.footer {
 </g>
 </g>
 </g>
-<g transform="translate(28, 1547)" class="layer-Mouse">
+<g transform="translate(28, 1856)" class="layer-Mouse">
 <text x="0" y="24" class="label" id="Mouse">Mouse</text>
 <g transform="translate(0, 48)">
 <g transform="translate(28, 49)" class="key keypos-0">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">
-<tspan x="0" dy="-0.6em">MC</tspan><tspan x="0" dy="1.2em">Apps</tspan>
-</text>
+<use href="#mc_apps" xlink:href="#mc_apps" x="-10" y="-14" height="20" width="20.0" class="key tap glyph mc_apps"/>
 </g>
 <g transform="translate(84, 49)" class="key keypos-1">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -1432,9 +1689,7 @@ svg.keymap text.footer {
 <g transform="translate(28, 105)" class="key keypos-12">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">
-<tspan x="0" dy="-0.6em">MC</tspan><tspan x="0" dy="1.2em">Wins</tspan>
-</text>
+<use href="#mc_wins" xlink:href="#mc_wins" x="-10" y="-14" height="20" width="20.0" class="key tap glyph mc_wins"/>
 </g>
 <g transform="translate(84, 105)" class="key keypos-13">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -1502,7 +1757,7 @@ svg.keymap text.footer {
 <g transform="translate(28, 161)" class="key keypos-24">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">Search</text>
+<use href="#spotlight" xlink:href="#spotlight" x="-10" y="-14" height="20" width="20.0" class="key tap glyph spotlight"/>
 </g>
 <g transform="translate(84, 161)" class="key keypos-25">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -1591,15 +1846,13 @@ svg.keymap text.footer {
 </g>
 </g>
 </g>
-<g transform="translate(28, 1856)" class="layer-Media">
+<g transform="translate(28, 2166)" class="layer-Media">
 <text x="0" y="24" class="label" id="Media">Media</text>
 <g transform="translate(0, 48)">
 <g transform="translate(28, 49)" class="key keypos-0">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">
-<tspan x="0" dy="-0.6em">MC</tspan><tspan x="0" dy="1.2em">Apps</tspan>
-</text>
+<use href="#mc_apps" xlink:href="#mc_apps" x="-10" y="-14" height="20" width="20.0" class="key tap glyph mc_apps"/>
 </g>
 <g transform="translate(84, 49)" class="key keypos-1">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -1677,9 +1930,7 @@ svg.keymap text.footer {
 <g transform="translate(28, 105)" class="key keypos-12">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">
-<tspan x="0" dy="-0.6em">MC</tspan><tspan x="0" dy="1.2em">Wins</tspan>
-</text>
+<use href="#mc_wins" xlink:href="#mc_wins" x="-10" y="-14" height="20" width="20.0" class="key tap glyph mc_wins"/>
 </g>
 <g transform="translate(84, 105)" class="key keypos-13">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -1745,7 +1996,7 @@ svg.keymap text.footer {
 <g transform="translate(28, 161)" class="key keypos-24">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">Search</text>
+<use href="#spotlight" xlink:href="#spotlight" x="-10" y="-14" height="20" width="20.0" class="key tap glyph spotlight"/>
 </g>
 <g transform="translate(84, 161)" class="key keypos-25">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -1844,15 +2095,13 @@ svg.keymap text.footer {
 </g>
 </g>
 </g>
-<g transform="translate(28, 2166)" class="layer-Num">
+<g transform="translate(28, 2475)" class="layer-Num">
 <text x="0" y="24" class="label" id="Num">Num</text>
 <g transform="translate(0, 48)">
 <g transform="translate(28, 49)" class="key keypos-0">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">
-<tspan x="0" dy="-0.6em">MC</tspan><tspan x="0" dy="1.2em">Apps</tspan>
-</text>
+<use href="#mc_apps" xlink:href="#mc_apps" x="-10" y="-14" height="20" width="20.0" class="key tap glyph mc_apps"/>
 </g>
 <g transform="translate(84, 49)" class="key keypos-1">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -1917,9 +2166,7 @@ svg.keymap text.footer {
 <g transform="translate(28, 105)" class="key keypos-12">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">
-<tspan x="0" dy="-0.6em">MC</tspan><tspan x="0" dy="1.2em">Wins</tspan>
-</text>
+<use href="#mc_wins" xlink:href="#mc_wins" x="-10" y="-14" height="20" width="20.0" class="key tap glyph mc_wins"/>
 </g>
 <g transform="translate(84, 105)" class="key keypos-13">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -1978,7 +2225,7 @@ svg.keymap text.footer {
 <g transform="translate(28, 161)" class="key keypos-24">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">Search</text>
+<use href="#spotlight" xlink:href="#spotlight" x="-10" y="-14" height="20" width="20.0" class="key tap glyph spotlight"/>
 </g>
 <g transform="translate(84, 161)" class="key keypos-25">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -2066,15 +2313,13 @@ svg.keymap text.footer {
 </g>
 </g>
 </g>
-<g transform="translate(28, 2475)" class="layer-Sym">
+<g transform="translate(28, 2784)" class="layer-Sym">
 <text x="0" y="24" class="label" id="Sym">Sym</text>
 <g transform="translate(0, 48)">
 <g transform="translate(28, 49)" class="key keypos-0">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">
-<tspan x="0" dy="-0.6em">MC</tspan><tspan x="0" dy="1.2em">Apps</tspan>
-</text>
+<use href="#mc_apps" xlink:href="#mc_apps" x="-10" y="-14" height="20" width="20.0" class="key tap glyph mc_apps"/>
 </g>
 <g transform="translate(84, 49)" class="key keypos-1">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -2139,9 +2384,7 @@ svg.keymap text.footer {
 <g transform="translate(28, 105)" class="key keypos-12">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">
-<tspan x="0" dy="-0.6em">MC</tspan><tspan x="0" dy="1.2em">Wins</tspan>
-</text>
+<use href="#mc_wins" xlink:href="#mc_wins" x="-10" y="-14" height="20" width="20.0" class="key tap glyph mc_wins"/>
 </g>
 <g transform="translate(84, 105)" class="key keypos-13">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -2200,7 +2443,7 @@ svg.keymap text.footer {
 <g transform="translate(28, 161)" class="key keypos-24">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">Search</text>
+<use href="#spotlight" xlink:href="#spotlight" x="-10" y="-14" height="20" width="20.0" class="key tap glyph spotlight"/>
 </g>
 <g transform="translate(84, 161)" class="key keypos-25">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -2288,15 +2531,13 @@ svg.keymap text.footer {
 </g>
 </g>
 </g>
-<g transform="translate(28, 2784)" class="layer-Fun">
+<g transform="translate(28, 3094)" class="layer-Fun">
 <text x="0" y="24" class="label" id="Fun">Fun</text>
 <g transform="translate(0, 48)">
 <g transform="translate(28, 49)" class="key keypos-0">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">
-<tspan x="0" dy="-0.6em">MC</tspan><tspan x="0" dy="1.2em">Apps</tspan>
-</text>
+<use href="#mc_apps" xlink:href="#mc_apps" x="-10" y="-14" height="20" width="20.0" class="key tap glyph mc_apps"/>
 </g>
 <g transform="translate(84, 49)" class="key keypos-1">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -2361,9 +2602,7 @@ svg.keymap text.footer {
 <g transform="translate(28, 105)" class="key keypos-12">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">
-<tspan x="0" dy="-0.6em">MC</tspan><tspan x="0" dy="1.2em">Wins</tspan>
-</text>
+<use href="#mc_wins" xlink:href="#mc_wins" x="-10" y="-14" height="20" width="20.0" class="key tap glyph mc_wins"/>
 </g>
 <g transform="translate(84, 105)" class="key keypos-13">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -2422,7 +2661,7 @@ svg.keymap text.footer {
 <g transform="translate(28, 161)" class="key keypos-24">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
 <rect rx="6" ry="6" x="-20" y="-24" width="41" height="41" class="key"/>
-<text x="0" y="-4" class="key tap">Search</text>
+<use href="#spotlight" xlink:href="#spotlight" x="-10" y="-14" height="20" width="20.0" class="key tap glyph spotlight"/>
 </g>
 <g transform="translate(84, 161)" class="key keypos-25">
 <rect rx="8" ry="8" x="-26" y="-26" width="51" height="51" class="key side"/>
@@ -2510,4 +2749,4 @@ svg.keymap text.footer {
 </g>
 </g>
 </g>
-<text x="868.0" y="3118.0" class="footer">Hallie · Miryoku</text></svg>
+<text x="868.0" y="3427.0" class="footer">Hallie · Miryoku</text></svg>
