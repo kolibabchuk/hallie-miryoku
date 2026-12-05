@@ -238,6 +238,7 @@ jobs:
       - name: Parse and draw
         run: |
           kd-venv/bin/keymap -c main/assets/keymap-drawer/config.yaml parse -z miryoku_zmk/config/hallie.keymap > /tmp/parsed.yaml
+          kd-venv/bin/python main/assets/keymap-drawer/add_ru_layer.py /tmp/parsed.yaml
           kd-venv/bin/keymap -c main/assets/keymap-drawer/config.yaml draw \
             -j main/assets/keymap-drawer/layout-override.json \
             -l LAYOUT_hallie \
